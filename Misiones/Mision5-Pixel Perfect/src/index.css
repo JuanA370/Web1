@@ -1,2 +1,28 @@
 /* Tailwind CSS v4 (CSS-first): una sola línea carga la base, los temas y las utilidades */
 @import "tailwindcss";
+
+/* dark: se activa cuando <html> tiene la clase 'dark' (la pone el botón de tema), no solo con el sistema */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Sistema de diseño de Akkorde-on: cada variable genera utilidades (bg-lima, font-display, px-gutter…) */
+@theme {
+  /* Colores del logo */
+  --color-lima: #def808;
+  --color-crema: #f7feb4;
+  --color-negro: #040402;
+  --color-blanco: #fbfbfb;
+
+  /* Tonos de apoyo para texto secundario y tarjetas (contraste medido ≥ 8:1) */
+  --color-tinta-suave: #4b4d3a;
+  --color-niebla: #c8cab0;
+  --color-musgo: #1b1c14;
+
+  /* Tipografía de titulares (se carga en index.html) */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+
+  /* Margen lateral común de todas las secciones */
+  --spacing-gutter: 1.25rem;
+
+  /* Redondeo de tarjetas y botones grandes */
+  --radius-tarjeta: 1.25rem;
+}
