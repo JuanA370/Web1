@@ -6,6 +6,12 @@ export const MARCA = 'Akkorde-on';
 
 export const ESLOGAN = 'Los acordes de hoy no se repiten.';
 
+// Web del prototipo del equipo de PRO3 (enlace de la llamada final)
+export const URL_PROTOTIPO = 'https://stefan-trifan.github.io/akkorde-on/';
+
+export const PROYECTO =
+  'Akkorde-on es el proyecto de Proyectos III (U-tad, curso 2026-27). Esta landing es la Misión 5 de Programación Web I.';
+
 export const DESCRIPCION =
   'Entradas para conciertos de música en directo en Madrid con 1\u00A0€ de gastos por entrada, el precio final desde el principio y reventa como mucho al precio que pagaste.';
 
@@ -84,5 +90,5 @@ export const PREGUNTAS = [
   { pregunta: '¿Puedo revender mi entrada?', respuesta: 'Sí, pero como mucho al precio original. Así nadie hace negocio con la entrada de otro.' },
   { pregunta: '¿Qué conciertos hay?', respuesta: 'Solo música en directo en Madrid. Puedes buscarlos por género.' },
   { pregunta: '¿Cómo entro al concierto?', respuesta: 'Con el código QR único de tu entrada, desde el móvil.' },
-  { pregunta: '¿Ya se puede usar?', respuesta: 'Todavía no: Akkorde-on es un prototipo del proyecto de Proyectos III de U-tad.' },
+  { pregunta: '¿Ya se puede usar?', respuesta: 'Todavía no se venden entradas reales: Akkorde-on es un prototipo del proyecto de Proyectos III de U-tad. Puedes probarlo con compras simuladas.' },
 ];
