@@ -2,6 +2,8 @@ import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import Problema from './components/Problema.jsx';
 import ComoFunciona from './components/ComoFunciona.jsx';
+import Ventajas from './components/Ventajas.jsx';
+import Comparativa from './components/Comparativa.jsx';
 
 // Componente raíz de la landing: fondo y color de texto para los dos temas y las secciones en orden
 export default function App() {
@@ -12,6 +14,8 @@ export default function App() {
         <Hero />
         <Problema />
         <ComoFunciona />
+        <Ventajas />
+        <Comparativa />
       </main>
     </div>
   );

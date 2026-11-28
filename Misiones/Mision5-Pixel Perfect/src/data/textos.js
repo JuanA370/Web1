@@ -52,19 +52,32 @@ export const VENTAJAS = [
   { icono: '♥', titulo: 'Gratis para el promotor', texto: 'Salas y promotores publican sus conciertos sin pagar nada.' },
 ];
 
-// Comparativa de una entrada de 50\u00A0€ (ejemplo de reventa especulativa: 50\u00A0€ → 90\u00A0€)
-export const PRECIOS = {
-  habitual: [
-    'Gastos de gestión que aparecen al final de la compra',
-    'Precio final que no ves hasta pagar',
-    'Reventa a lo que pida el revendedor: de 50\u00A0€ a 90\u00A0€',
-  ],
-  akkordeon: [
-    '50\u00A0€ de entrada + 1\u00A0€ de gastos = 51\u00A0€',
-    'Precio final visible desde el principio',
-    'Reventa como mucho a 50\u00A0€, lo que pagaste',
-  ],
-};
+// Comparativa de una entrada de 50\u00A0€ (ejemplo de reventa especulativa: 50\u00A0€ → 90\u00A0€).
+// destacado = la tarjeta de Akkorde-on, que va resaltada
+export const PRECIOS = [
+  {
+    nombre: 'Lo habitual',
+    total: '¿?',
+    nota: 'No sabes el precio final hasta el último paso de la compra.',
+    destacado: false,
+    puntos: [
+      'Gastos de gestión que aparecen al final',
+      'Precio final escondido hasta pagar',
+      'Reventa a lo que pida el revendedor: de 50\u00A0€ a 90\u00A0€',
+    ],
+  },
+  {
+    nombre: 'Con Akkorde-on',
+    total: '51\u00A0€',
+    nota: '50\u00A0€ de entrada + 1\u00A0€ de gastos. Lo ves desde el principio.',
+    destacado: true,
+    puntos: [
+      '1\u00A0€ de gastos fijo, lo paga quien compra',
+      'Precio final visible desde el principio',
+      'Reventa como mucho a 50\u00A0€, lo que pagaste',
+    ],
+  },
+];
 
 export const PREGUNTAS = [
   { pregunta: '¿Quién paga el euro de gastos?', respuesta: 'Quien compra la entrada. Es 1\u00A0€ fijo por entrada, y el promotor no paga nada.' },
