@@ -1,12 +1,8 @@
 import Boton from './Boton.jsx';
+import logo from '../assets/logo-akkorde-on.jpg';
 import { DESCRIPCION } from '../data/textos.js';
 
-// ---------- Constantes ----------
-// Pliegues del fuelle del acordeón dibujado con CSS (posición par = lima)
-const PLIEGUES = Array.from({ length: 9 }, (_, i) => i);
-const TECLAS = Array.from({ length: 5 }, (_, i) => i);
-
-// Primera pantalla: eslogan, qué es Akkorde-on, botones y un acordeón dibujado solo con Tailwind
+// Primera pantalla: eslogan, qué es Akkorde-on, botones y el logo del proyecto
 export default function Hero() {
   return (
     <section id="inicio" className="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-10 px-gutter py-16 md:py-24 lg:flex-row lg:items-center">
@@ -25,20 +21,15 @@ export default function Hero() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="rounded-tarjeta bg-crema p-6 lg:flex-1 dark:bg-musgo">
-        <div className="flex h-48 md:h-72">
-          <div className="flex w-12 flex-col items-center justify-center gap-3 rounded-l-tarjeta bg-negro md:w-16">
-            {TECLAS.map((tecla) => (
-              <span key={tecla} className="size-3 rounded-full bg-blanco" />
-            ))}
-          </div>
-          <div className="flex flex-1 py-3">
-            {PLIEGUES.map((pliegue) => (
-              <span key={pliegue} className={`flex-1 ${pliegue % 2 === 0 ? 'bg-lima' : 'bg-negro'}`} />
-            ))}
-          </div>
-          <div className="w-12 rounded-r-tarjeta bg-negro md:w-16" />
-        </div>
+      {/* Panel crema en los dos temas; mix-blend-multiply hace que el blanco del JPG tome el color crema del panel */}
+      <div className="rounded-tarjeta bg-crema p-6 md:p-10 lg:flex-1">
+        <img
+          src={logo}
+          alt="Logo de Akkorde-on: un acordeón con el fuelle lima"
+          width="800"
+          height="477"
+          className="mx-auto h-auto w-full max-w-md mix-blend-multiply"
+        />
       </div>
     </section>
   );
