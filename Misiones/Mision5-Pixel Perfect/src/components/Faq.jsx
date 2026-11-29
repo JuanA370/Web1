@@ -11,7 +11,7 @@ export default function Faq() {
             key={item.pregunta}
             className="group rounded-tarjeta border border-negro/10 bg-blanco p-5 dark:border-blanco/10 dark:bg-negro"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-md font-semibold focus-visible:ring-3 focus-visible:ring-negro focus-visible:outline-hidden dark:focus-visible:ring-lima">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-md font-semibold focus-visible:ring-3 focus-visible:ring-negro focus-visible:outline-hidden dark:focus-visible:ring-lima">
               {item.pregunta}
               {/* El + gira 45° y se convierte en × cuando la pregunta está abierta (group-open) */}
               <span aria-hidden="true" className="text-2xl transition group-open:rotate-45 motion-reduce:transition-none">+</span>

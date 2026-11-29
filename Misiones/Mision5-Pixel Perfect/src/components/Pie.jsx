@@ -12,12 +12,12 @@ export default function Pie() {
 
         <nav aria-label="Secciones de la página">
           <p className="mb-2 font-semibold">Secciones</p>
-          <ul className="flex flex-col gap-1">
+          <ul className="flex flex-col">
             {ENLACES.map((enlace) => (
               <li key={enlace.destino}>
                 <a
                   href={enlace.destino}
-                  className="rounded-md text-tinta-suave underline-offset-4 hover:text-negro hover:underline focus-visible:ring-3 focus-visible:ring-negro focus-visible:outline-hidden dark:text-niebla dark:hover:text-lima dark:focus-visible:ring-lima"
+                  className="inline-flex min-h-11 items-center rounded-md text-tinta-suave underline-offset-4 hover:text-negro hover:underline focus-visible:ring-3 focus-visible:ring-negro focus-visible:outline-hidden dark:text-niebla dark:hover:text-lima dark:focus-visible:ring-lima"
                 >
                   {enlace.texto}
                 </a>

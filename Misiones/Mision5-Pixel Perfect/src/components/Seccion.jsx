@@ -5,7 +5,7 @@ export default function Seccion({ id, titulo, intro, destacada = false, children
     <section
       id={id}
       aria-labelledby={`${id}-titulo`}
-      className={`scroll-mt-16 ${destacada ? 'bg-crema dark:bg-musgo' : ''}`}
+      className={`scroll-mt-20 ${destacada ? 'bg-crema dark:bg-musgo' : ''}`}
     >
       <div className="mx-auto max-w-6xl px-gutter py-16 md:py-24">
         <div className="mb-10 flex max-w-prose flex-col gap-3">
