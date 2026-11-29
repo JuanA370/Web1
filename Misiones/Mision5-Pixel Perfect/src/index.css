@@ -25,4 +25,21 @@
 
   /* Redondeo de tarjetas y botones grandes */
   --radius-tarjeta: 1.25rem;
+
+  /* Animación de entrada (bonus): cada --animate-X genera la utilidad animate-X.
+     La segunda empieza 0,2 s más tarde para que el logo entre después del texto. */
+  --animate-aparecer: aparecer 0.6s ease-out both;
+  --animate-aparecer-tarde: aparecer 0.6s ease-out 0.2s both;
+
+  /* Dentro de @theme, Tailwind solo incluye estos keyframes en el CSS si alguna clase animate- los usa */
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }

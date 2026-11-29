@@ -2,11 +2,12 @@ import Boton from './Boton.jsx';
 import logo from '../assets/logo-akkorde-on.jpg';
 import { DESCRIPCION } from '../data/textos.js';
 
-// Primera pantalla: eslogan, qué es Akkorde-on, botones y el logo del proyecto
+// Primera pantalla: eslogan, qué es Akkorde-on, botones y el logo del proyecto.
+// Al cargar, el texto y luego el logo suben y aparecen (solo si el sistema no pide reducir movimiento: motion-safe)
 export default function Hero() {
   return (
     <section id="inicio" className="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-10 px-gutter py-16 md:py-24 lg:flex-row lg:items-center">
-      <div className="flex flex-col items-start gap-6 lg:flex-1">
+      <div className="flex flex-col items-start gap-6 motion-safe:animate-aparecer lg:flex-1">
         <p className="rounded-full bg-crema px-3 py-1 text-sm font-semibold text-negro">
           Madrid · 1 € de gastos por entrada
         </p>
@@ -22,7 +23,7 @@ export default function Hero() {
       </div>
 
       {/* Panel crema en los dos temas; mix-blend-multiply hace que el blanco del JPG tome el color crema del panel */}
-      <div className="rounded-tarjeta bg-crema p-6 md:p-10 lg:flex-1">
+      <div className="rounded-tarjeta bg-crema p-6 motion-safe:animate-aparecer-tarde md:p-10 lg:flex-1">
         <img
           src={logo}
           alt="Logo de Akkorde-on: un acordeón con el fuelle lima"
