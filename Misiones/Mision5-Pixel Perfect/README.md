@@ -50,22 +50,30 @@ fuente; no hay opiniones inventadas.
 Usé Claude Code para el código. En cada paso escribía el código, lo
 probaba en el navegador y me lo explicaba línea a línea antes de seguir.
 Las decisiones fueron mías: hacer la landing de mi proyecto de PRO3,
-hacerla nueva en vez de reutilizar la web del equipo, el logo y el
-orden de trabajo.
+hacerla nueva en vez de reutilizar la web del equipo, trabajar paso a
+paso con un commit por paso y poner el logo real de Akkorde-on en la
+portada.
 
-Prompt real: "Okey vamos a hacer la practica 5 de web I, pero antes
-chequea que tenemos en el temario (si tenemos lo de tailwind, tema 5 y
-tema 6) y dime que hay que hacer para la practica".
+Prompts reales:
+- "Okey vamos a hacer la practica 5 de web I, pero antes chequea que
+  tenemos en el temario (si tenemos lo de tailwind, tema 5 y tema 6) y
+  dime que hay que hacer para la practica".
+- "toma logos" (con las dos imágenes del logo del proyecto). Con eso,
+  el acordeón que la IA había dibujado con franjas de Tailwind en la
+  portada se cambió por el logo real.
 
 Cómo se verificó: npm run lint, npm run build y pruebas en el navegador
 en cada paso a 360, 768, 900 y 1280 px en claro y en oscuro. El
 contraste se midió con la fórmula WCAG sobre todos los textos de la
-página. Yo revisé cada commit con su explicación y pregunté lo que no
-entendía.
+página. Después de entregar repasé el código commit a commit y concepto
+a concepto, probando cada cosa en Chrome con las DevTools.
 
 No escribí código a mano.
 
 ## Autopsia
+Las dos decisiones las propuso la IA durante el trabajo; las acepté
+después de entenderlas y comprobarlas en el navegador.
+
 1. El modo oscuro usa colores fijos de marca con su pareja dark: en
    cada clase (bg-blanco dark:bg-negro) en vez de tokens que cambian de
    valor según el tema (un --color-fondo distinto en :root y en .dark).
