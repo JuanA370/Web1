@@ -122,4 +122,34 @@ describe('FormularioApunte', () => {
     act(() => vi.advanceTimersByTime(1));
     expect(screen.queryByText('Apunte guardado')).not.toBeInTheDocument();
   });
+
+  // Regresión del bug real encontrado al revisar el commit 8 (contado en el README):
+  // con dos guardados seguidos, el aviso del segundo se quitaba a los 3 s del PRIMERO.
+  it('regresión: con dos guardados seguidos, el aviso dura 3 s contados desde el segundo', async () => {
+    // Reloj falso para el setTimeout del aviso; shouldAdvanceTime deja que avance también solo (unos ms),
+    // porque RTL espera un setTimeout(0) después de cada acción de user-event
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true });
+    const usuario = userEvent.setup();
+    const responder: Array<(valor: unknown) => void> = [];
+    vi.stubGlobal('fetch', vi.fn(() => new Promise((resolver) => responder.push(resolver))));
+    render(<FormularioApunte slug="m3-reactor-core" />);
+
+    // Primer guardado en t = 0
+    await escribirYGuardar(usuario, 'primero');
+    await act(async () => responder[0](respuesta(true, 201, {})));
+    expect(screen.getByText('Apunte guardado')).toBeInTheDocument();
+
+    // Segundo guardado en t = 2 s
+    act(() => vi.advanceTimersByTime(2000));
+    await escribirYGuardar(usuario, 'segundo');
+    await act(async () => responder[1](respuesta(true, 201, {})));
+
+    // t = 3,5 s: han pasado 3,5 s desde el primero, pero solo 1,5 s desde el segundo → el aviso sigue
+    act(() => vi.advanceTimersByTime(1500));
+    expect(screen.getByText('Apunte guardado')).toBeInTheDocument();
+
+    // t = 5 s: 3 s desde el segundo → ahora sí se quita
+    act(() => vi.advanceTimersByTime(1500));
+    expect(screen.queryByText('Apunte guardado')).not.toBeInTheDocument();
+  });
 });
