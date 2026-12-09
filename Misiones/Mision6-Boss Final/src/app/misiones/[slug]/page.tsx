@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import FormularioApunte from '@/components/FormularioApunte';
 import ListaApuntes from '@/components/ListaApuntes';
 import { obtenerApuntes } from '@/lib/apuntes';
 import { formatearFecha, obtenerMision, urlRepo } from '@/lib/misiones';
@@ -88,6 +89,7 @@ export default async function DetalleMision({ params }: Props) {
           Apuntes
         </h2>
         <ListaApuntes apuntes={apuntes} />
+        <FormularioApunte slug={mision.slug} />
       </section>
     </main>
   );

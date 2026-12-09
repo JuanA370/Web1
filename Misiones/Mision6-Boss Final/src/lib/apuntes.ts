@@ -1,5 +1,3 @@
-import { z } from 'zod';
-
 // ---------- Tipos ----------
 export type Apunte = {
   id: number;
@@ -11,20 +9,6 @@ type Almacen = {
   apuntes: Apunte[];
   siguienteId: number;
 };
-
-// ---------- Constantes ----------
-export const MAX_CARACTERES = 280;
-
-// Esquema del cuerpo del POST: lo usan a la vez el Route Handler (servidor) y el formulario (cliente)
-export const esquemaApunte = z.object({
-  texto: z
-    .string('El texto tiene que ser una cadena')
-    .trim()
-    .min(1, 'Escribe algo antes de guardar')
-    .max(MAX_CARACTERES, `Máximo ${MAX_CARACTERES} caracteres`),
-});
-
-export type DatosApunte = z.infer<typeof esquemaApunte>;
 
 // Almacén en memoria del servidor, en globalThis para que páginas y API compartan el mismo array (U6 §9)
 const almacenGlobal = globalThis as typeof globalThis & { __apuntes?: Almacen };

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { crearApunte, esquemaApunte, obtenerApuntes } from '@/lib/apuntes';
+import { crearApunte, obtenerApuntes } from '@/lib/apuntes';
+import { esquemaApunte } from '@/lib/esquemaApunte';
 import { obtenerMision } from '@/lib/misiones';
 
 type Contexto = {
