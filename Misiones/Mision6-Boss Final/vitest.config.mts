@@ -8,5 +8,10 @@ export default defineConfig({
   test: {
     environment: 'jsdom', // los tests de componentes necesitan document y window
     setupFiles: './src/setupTests.ts', // se ejecuta antes de cada archivo de tests
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{ts,tsx}'], // mide todo el código, también lo que ningún test toca
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/setupTests.ts'],
+    },
   },
 });
