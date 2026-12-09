@@ -1,0 +1,23 @@
+# Ejecuta los tests de la M6 (Vitest) en una máquina limpia en cada push y pull request (U7 §11)
+name: tests-m6
+on:
+  push:
+    paths:
+      - 'Misiones/Mision6-Boss Final/**'
+      - '.github/workflows/tests-m6.yml'
+  pull_request:
+    paths:
+      - 'Misiones/Mision6-Boss Final/**'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 'Misiones/Mision6-Boss Final' # el proyecto está en una subcarpeta del repo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx vitest run
