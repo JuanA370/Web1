@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+/* Tokens propios del diario: cada uno crea su utilidad (bg-papel, text-tinta…) y su variable CSS */
+@theme {
+  /* Tema claro: papel y tinta */
+  --color-papel: #faf7f0;
+  --color-tinta: #1f2328;
+  --color-tinta-suave: #5b6470;
+  --color-acento: #0f766e;
+  --color-borde: #d9d2c3;
+
+  /* Tema oscuro: noche y hueso */
+  --color-noche: #14171c;
+  --color-noche-alta: #1d2128;
+  --color-hueso: #ece7dc;
+  --color-hueso-suave: #a7b0bc;
+  --color-acento-claro: #5eead4;
+  --color-borde-noche: #343a44;
+
+  --font-titulo: ui-serif, Georgia, "Times New Roman", serif;
+  --spacing-gutter: 1.5rem;
+  --radius-tarjeta: 0.75rem;
+}

@@ -150,6 +150,19 @@ export function filtrarMisiones(texto: string, unidad: string): Mision[] {
   });
 }
 
+// Cifras para la portada: cuántas misiones hay, cuántas entregadas y la nota media de las que tienen nota
+export function resumenCurso(misiones: Mision[]) {
+  const notas = misiones
+    .map((mision) => mision.nota)
+    .filter((nota): nota is number => nota !== null);
+  const media = notas.length === 0 ? null : notas.reduce((suma, nota) => suma + nota, 0) / notas.length;
+  return {
+    total: misiones.length,
+    entregadas: misiones.filter((mision) => mision.estado === 'entregada').length,
+    notaMedia: media === null ? null : Math.round(media),
+  };
+}
+
 // Enlace a la carpeta de la misión en GitHub (null si aún no tiene carpeta)
 export function urlRepo(mision: Mision): string | null {
   if (!mision.carpeta) return null;
