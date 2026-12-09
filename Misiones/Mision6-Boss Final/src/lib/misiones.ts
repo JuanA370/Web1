@@ -163,6 +163,12 @@ export function resumenCurso(misiones: Mision[]) {
   };
 }
 
+// Pasa una fecha AAAA-MM-DD a DD/MM/AAAA sin crear un Date (así no depende de la zona horaria)
+export function formatearFecha(fecha: string): string {
+  const [anio, mes, dia] = fecha.split('-');
+  return `${dia}/${mes}/${anio}`;
+}
+
 // Enlace a la carpeta de la misión en GitHub (null si aún no tiene carpeta)
 export function urlRepo(mision: Mision): string | null {
   if (!mision.carpeta) return null;

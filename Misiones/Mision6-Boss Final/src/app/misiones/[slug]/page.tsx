@@ -1,0 +1,84 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { formatearFecha, obtenerMision, urlRepo } from '@/lib/misiones';
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+// Título de la pestaña distinto para cada misión
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const mision = obtenerMision(slug);
+  if (!mision) return { title: 'Misión no encontrada' };
+  return {
+    title: `M${mision.numero} · ${mision.nombre} · Diario de misiones PWIC`,
+    description: mision.reto,
+  };
+}
+
+// Detalle de una misión (Server Component): el slug llega en la URL y, si no existe, 404
+export default async function DetalleMision({ params }: Props) {
+  const { slug } = await params;
+  const mision = obtenerMision(slug);
+  if (!mision) notFound();
+
+  const enlace = urlRepo(mision);
+
+  return (
+    <main>
+      <p className="text-sm font-semibold text-acento dark:text-acento-claro">
+        M{mision.numero} · {mision.unidad}
+      </p>
+      <h1 className="mt-1 font-titulo text-3xl font-bold md:text-5xl">{mision.nombre}</h1>
+      <p className="mt-3 text-lg italic text-tinta-suave dark:text-hueso-suave">«{mision.lema}»</p>
+
+      <dl className="mt-8 grid gap-6 sm:grid-cols-2">
+        <div>
+          <dt className="font-semibold">Qué pedía</dt>
+          <dd className="mt-1">{mision.reto}</dd>
+        </div>
+        <div>
+          <dt className="font-semibold">Qué hice</dt>
+          <dd className="mt-1">{mision.proyecto || 'Pendiente.'}</dd>
+        </div>
+        <div>
+          <dt className="font-semibold">Fechas</dt>
+          <dd className="mt-1">
+            Entrega {formatearFecha(mision.entrega)} · defensa {formatearFecha(mision.defensa)}
+          </dd>
+        </div>
+        <div>
+          <dt className="font-semibold">Estado y nota</dt>
+          <dd className="mt-1">
+            {mision.estado} · {mision.nota === null ? 'sin nota' : `${mision.nota} / 100`}
+          </dd>
+        </div>
+      </dl>
+
+      {mision.tecnologias.length > 0 && (
+        <ul aria-label="Tecnologías" className="mt-8 flex flex-wrap gap-2">
+          {mision.tecnologias.map((tecnologia) => (
+            <li
+              key={tecnologia}
+              className="rounded-full border border-borde px-3 py-1 text-sm dark:border-borde-noche"
+            >
+              {tecnologia}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {enlace && (
+        <a
+          href={enlace}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-8 inline-block font-semibold text-acento underline dark:text-acento-claro"
+        >
+          Ver el código en GitHub
+        </a>
+      )}
+    </main>
+  );
+}
