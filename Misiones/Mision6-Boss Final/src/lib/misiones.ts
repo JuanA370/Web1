@@ -93,7 +93,7 @@ const MISIONES: Mision[] = [
     tecnologias: ['React', 'Vite', 'Tailwind CSS'],
     entrega: '2026-11-29',
     defensa: '2026-12-02',
-    estado: 'en curso',
+    estado: 'entregada',
     nota: null,
     carpeta: 'Mision5-Pixel Perfect',
   },
