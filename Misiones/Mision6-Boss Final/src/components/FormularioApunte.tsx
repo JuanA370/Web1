@@ -14,6 +14,7 @@ export default function FormularioApunte({ slug }: { slug: string }) {
   const router = useRouter();
   const [errorServidor, setErrorServidor] = useState('');
   const [guardado, setGuardado] = useState(false);
+  const [guardados, setGuardados] = useState(0); // cuenta los guardados: cada uno nuevo reinicia el aviso
   const {
     register,
     handleSubmit,
@@ -24,12 +25,13 @@ export default function FormularioApunte({ slug }: { slug: string }) {
     defaultValues: { texto: '' },
   });
 
-  // El aviso «Apunte guardado» se quita solo a los 3 s (y se cancela si el componente desaparece)
+  // El aviso «Apunte guardado» se quita a los 3 s del ÚLTIMO guardado; al cambiar guardados, la limpieza
+  // cancela el temporizador anterior y se programa uno nuevo (antes mandaba el del primer guardado)
   useEffect(() => {
     if (!guardado) return;
     const temporizador = setTimeout(() => setGuardado(false), DURACION_AVISO_MS);
     return () => clearTimeout(temporizador);
-  }, [guardado]);
+  }, [guardado, guardados]);
 
   // Envía el apunte ya validado; si va bien, vacía el campo y refresca los datos del servidor
   async function guardar(datos: DatosApunte) {
@@ -47,6 +49,7 @@ export default function FormularioApunte({ slug }: { slug: string }) {
       }
       reset();
       setGuardado(true);
+      setGuardados((total) => total + 1);
       router.refresh();
     } catch {
       setErrorServidor('No hay conexión con el servidor');
