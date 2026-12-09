@@ -11,7 +11,7 @@ export default function ListaApuntes({ apuntes }: { apuntes: Apunte[] }) {
       {apuntes.map((apunte) => (
         <li
           key={apunte.id}
-          className="rounded-tarjeta border border-borde px-4 py-3 dark:border-borde-noche dark:bg-noche-alta"
+          className="rounded-tarjeta border border-borde px-4 py-3 break-words dark:border-borde-noche dark:bg-noche-alta"
         >
           {apunte.texto}
         </li>

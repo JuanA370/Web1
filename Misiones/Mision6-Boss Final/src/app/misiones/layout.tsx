@@ -25,7 +25,7 @@ export default function LayoutMisiones({
           ))}
         </ol>
       </aside>
-      <div className="md:col-span-3">{children}</div>
+      <div className="min-w-0 md:col-span-3">{children}</div>
     </div>
   );
 }
