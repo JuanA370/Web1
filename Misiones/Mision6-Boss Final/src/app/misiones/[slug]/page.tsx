@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import ListaApuntes from '@/components/ListaApuntes';
+import { obtenerApuntes } from '@/lib/apuntes';
 import { formatearFecha, obtenerMision, urlRepo } from '@/lib/misiones';
 
 type Props = {
@@ -24,6 +26,7 @@ export default async function DetalleMision({ params }: Props) {
   if (!mision) notFound();
 
   const enlace = urlRepo(mision);
+  const apuntes = obtenerApuntes(mision.slug);
 
   return (
     <main>
@@ -79,6 +82,13 @@ export default async function DetalleMision({ params }: Props) {
           Ver el código en GitHub
         </a>
       )}
+
+      <section aria-labelledby="titulo-apuntes" className="mt-12">
+        <h2 id="titulo-apuntes" className="font-titulo text-2xl font-bold">
+          Apuntes
+        </h2>
+        <ListaApuntes apuntes={apuntes} />
+      </section>
     </main>
   );
 }
