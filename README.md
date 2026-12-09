@@ -7,6 +7,7 @@ Este archivo explica cómo está organizado para que la corrección localice cad
 
 ```
 Web1/
+├── .github/workflows/tests-m6.yml         ← CI: ejecuta los tests de la M6 en cada push
 ├── Misiones/                              ← ENTREGAS EVALUABLES (misiones)
 │   ├── Mision1-El despertar del DOM/      ← M1 · El Despertar del DOM
 │   │   ├── README.md                  ← README de la M1
@@ -29,12 +30,18 @@ Web1/
 │   │   ├── package.json
 │   │   ├── db.json                    ← datos del API local (json-server)
 │   │   └── src/ (main.jsx, App.jsx, constantes.js, schemas/, services/, hooks/, components/)
-│   └── Mision5-Pixel Perfect/             ← M5 · Pixel Perfect (proyecto Vite + React + Tailwind CSS v4)
-│       ├── README.md                  ← README de la M5
-│       ├── index.html
+│   ├── Mision5-Pixel Perfect/             ← M5 · Pixel Perfect (proyecto Vite + React + Tailwind CSS v4)
+│   │   ├── README.md                  ← README de la M5
+│   │   ├── index.html
+│   │   ├── package.json
+│   │   ├── public/ (favicon.png)
+│   │   └── src/ (main.jsx, App.jsx, index.css con @theme, data/, assets/, components/)
+│   └── Mision6-Boss Final/                ← M6 · Boss Final (proyecto Next.js 16 + TypeScript + Tailwind CSS v4 + Vitest)
+│       ├── README.md                  ← README de la M6
 │       ├── package.json
-│       ├── public/ (favicon.png)
-│       └── src/ (main.jsx, App.jsx, index.css con @theme, data/, assets/, components/)
+│       ├── next.config.ts
+│       ├── vitest.config.mts
+│       └── src/ (app/ con páginas, layouts y api/, components/, hooks/, lib/; tests *.test.ts(x) junto al código)
 └── Pruebas/                               ← PRÁCTICAS DE CLASE
     └── Tema1/
         └── Prueba1/                       ← Ejercicio del oráculo (adivina el número)
@@ -61,6 +68,7 @@ Contiene las **misiones** que se entregan y se puntúan.
 | `Mision3-Reactor Core` | M3 · Reactor Core | Buscador de personajes de Rick and Morty con React 19, hooks y favoritos | [README de la M3](Misiones/Mision3-Reactor%20Core/README.md) |
 | `Mision4-Full Contact Forms` | M4 · Full Contact Forms | Lista de bloqueo de dominios de publicidad y rastreo con React Hook Form, Zod y TanStack Query | [README de la M4](Misiones/Mision4-Full%20Contact%20Forms/README.md) |
 | `Mision5-Pixel Perfect` | M5 · Pixel Perfect | Landing page de Akkorde-on con Tailwind CSS v4: responsive, modo oscuro y sistema de diseño con @theme | [README de la M5](Misiones/Mision5-Pixel%20Perfect/README.md) |
+| `Mision6-Boss Final` | M6 · Boss Final: Next.js | Diario de las misiones del curso con Next.js 16 y App Router: Server Components, ruta dinámica, API propio y tests con Vitest | [README de la M6](Misiones/Mision6-Boss%20Final/README.md) |
 
 ## `Pruebas/` — prácticas de clase
 
