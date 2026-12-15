@@ -225,6 +225,11 @@ El 15/12, después de terminar el plan y antes de entregar, con Claude Code:
 - Al revisar el data fetching vio que no había ningún fetch en el
   servidor (los datos están en src/lib) y propuso el del último commit
   de GitHub, con revalidate y sus 5 tests. Le dije "Añádelo y sube".
+- "Mejora un poco el css de tailwind v4": en el detalle, los enlaces
+  pasan a botones (relleno y con borde, 44 px de alto, con hover), las
+  etiquetas de los datos usan el estilo del «Índice» y el último commit
+  va en una tarjeta discreta bajo los botones. Comprobado a 360 y 1280 px
+  en claro y oscuro, sin scroll horizontal.
 - La M7 aparecía en el diario como una misión aparte. Ya no existe: la
   U7 son los puntos extra de esta M6, así que la quité de los datos.
 

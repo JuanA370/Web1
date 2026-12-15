@@ -6,6 +6,15 @@ import { apuntesDisponibles, obtenerApuntes } from '@/lib/apuntes';
 import { obtenerUltimoCommit } from '@/lib/github';
 import { formatearFecha, obtenerMision, urlRepo } from '@/lib/misiones';
 
+// Etiquetas de los datos: mismo estilo que el título «Índice» del lateral
+const ETIQUETA = 'text-sm font-semibold uppercase tracking-widest text-tinta-suave dark:text-hueso-suave';
+
+// Botones: el principal relleno y el secundario con borde, los dos de 44 px de alto (min-h-11)
+const BOTON =
+  'inline-flex min-h-11 items-center rounded-tarjeta px-5 font-semibold motion-safe:transition-colors';
+const BOTON_PRINCIPAL = `${BOTON} bg-acento text-papel hover:bg-tinta dark:bg-acento-claro dark:text-noche dark:hover:bg-hueso`;
+const BOTON_SECUNDARIO = `${BOTON} border border-borde hover:border-acento hover:text-acento dark:border-borde-noche dark:hover:border-acento-claro dark:hover:text-acento-claro`;
+
 type Props = {
   params: Promise<{ slug: string }>;
 };
@@ -42,44 +51,25 @@ export default async function DetalleMision({ params }: Props) {
 
       <dl className="mt-8 grid gap-6 sm:grid-cols-2">
         <div>
-          <dt className="font-semibold">Qué pedía</dt>
+          <dt className={ETIQUETA}>Qué pedía</dt>
           <dd className="mt-1">{mision.reto}</dd>
         </div>
         <div>
-          <dt className="font-semibold">Qué hice</dt>
+          <dt className={ETIQUETA}>Qué hice</dt>
           <dd className="mt-1">{mision.proyecto || 'Pendiente.'}</dd>
         </div>
         <div>
-          <dt className="font-semibold">Fechas</dt>
+          <dt className={ETIQUETA}>Fechas</dt>
           <dd className="mt-1">
             Entrega {formatearFecha(mision.entrega)} · defensa {formatearFecha(mision.defensa)}
           </dd>
         </div>
         <div>
-          <dt className="font-semibold">Estado y nota</dt>
+          <dt className={ETIQUETA}>Estado y nota</dt>
           <dd className="mt-1">
             {mision.estado} · {mision.nota === null ? 'sin nota' : `${mision.nota} / 100`}
           </dd>
         </div>
-        {mision.carpeta && (
-          <div className="sm:col-span-2">
-            <dt className="font-semibold">Último commit en GitHub</dt>
-            <dd className="mt-1 break-words">
-              {commit ? (
-                <a
-                  href={commit.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline hover:no-underline"
-                >
-                  {formatearFecha(commit.fecha)} · {commit.mensaje}
-                </a>
-              ) : (
-                'No se pudo consultar GitHub ahora mismo.'
-              )}
-            </dd>
-          </div>
-        )}
       </dl>
 
       {mision.tecnologias.length > 0 && (
@@ -96,28 +86,45 @@ export default async function DetalleMision({ params }: Props) {
       )}
 
       {(mision.demo || enlace) && (
-        // flex-wrap: en móvil, si no caben los dos enlaces en una línea, el segundo baja
-        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+        // flex-wrap: en móvil, si no caben los dos botones en una línea, el segundo baja
+        <div className="mt-8 flex flex-wrap gap-3">
           {mision.demo && (
             // <a> normal y no <Link>: la demo es un archivo de public/, no una ruta de la app
-            <a
-              href={mision.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="py-2 font-semibold text-acento underline hover:no-underline dark:text-acento-claro"
-            >
+            <a href={mision.demo} target="_blank" rel="noopener noreferrer" className={BOTON_PRINCIPAL}>
               Ver la web
             </a>
           )}
           {enlace && (
-            <a
-              href={enlace}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="py-2 font-semibold text-acento underline hover:no-underline dark:text-acento-claro"
-            >
+            <a href={enlace} target="_blank" rel="noopener noreferrer" className={BOTON_SECUNDARIO}>
               Ver el código en GitHub
             </a>
+          )}
+        </div>
+      )}
+
+      {/* Último commit de la carpeta (fetch en el servidor): tarjeta discreta bajo los botones */}
+      {mision.carpeta && (
+        <div className="mt-6 rounded-tarjeta border border-borde p-4 text-sm dark:border-borde-noche dark:bg-noche-alta">
+          <p className="text-tinta-suave dark:text-hueso-suave">
+            Último cambio en GitHub
+            {commit && (
+              <>
+                {' · '}
+                <time dateTime={commit.fecha}>{formatearFecha(commit.fecha)}</time>
+              </>
+            )}
+          </p>
+          {commit ? (
+            <a
+              href={commit.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 line-clamp-2 font-medium break-words hover:text-acento hover:underline dark:hover:text-acento-claro"
+            >
+              {commit.mensaje}
+            </a>
+          ) : (
+            <p className="mt-1">No se pudo consultar GitHub ahora mismo.</p>
           )}
         </div>
       )}
