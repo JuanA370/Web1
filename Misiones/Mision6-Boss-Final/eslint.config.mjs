@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generado: las demos compiladas (npm run demos) y el informe de cobertura
+    "public/demos/**",
+    "coverage/**",
   ]),
 ]);
 

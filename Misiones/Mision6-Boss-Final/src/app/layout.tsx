@@ -5,7 +5,7 @@ import './globals.css';
 // Título y descripción que Next pone en el <head> de todas las páginas
 export const metadata: Metadata = {
   title: 'Diario de misiones PWIC',
-  description: 'Las siete misiones de Programación Web I contadas una a una: qué pedía cada una y qué hice.',
+  description: 'Las seis misiones de Programación Web I contadas una a una: qué pedía cada una y qué hice.',
 };
 
 // Layout raíz: envuelve toda la aplicación con <html>, <body> y la cabecera

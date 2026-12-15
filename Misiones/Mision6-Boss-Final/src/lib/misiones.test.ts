@@ -21,8 +21,8 @@ function misionCon(cambios: Partial<Mision>): Mision {
 }
 
 describe('obtenerMisiones', () => {
-  it('devuelve las 7 misiones en orden', () => {
-    expect(numeros(obtenerMisiones())).toEqual([1, 2, 3, 4, 5, 6, 7]);
+  it('devuelve las 6 misiones en orden', () => {
+    expect(numeros(obtenerMisiones())).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
   it('no repite ningún slug (la ruta /misiones/[slug] depende de ello)', () => {
@@ -55,11 +55,11 @@ describe('obtenerMision', () => {
 
 describe('filtrarMisiones', () => {
   it('sin texto ni unidad devuelve todas', () => {
-    expect(filtrarMisiones('', '')).toHaveLength(7);
+    expect(filtrarMisiones('', '')).toHaveLength(6);
   });
 
   it('un texto de solo espacios cuenta como vacío', () => {
-    expect(filtrarMisiones('   ', '')).toHaveLength(7);
+    expect(filtrarMisiones('   ', '')).toHaveLength(6);
   });
 
   it('busca en las tecnologías', () => {
@@ -92,8 +92,8 @@ describe('filtrarMisiones', () => {
 });
 
 describe('resumenCurso', () => {
-  it('con los datos reales: 7 misiones, 5 entregadas y media 92 (91,5 redondeado)', () => {
-    expect(resumenCurso(obtenerMisiones())).toEqual({ total: 7, entregadas: 5, notaMedia: 92 });
+  it('con los datos reales: 6 misiones, 5 entregadas y media 92 (91,5 redondeado)', () => {
+    expect(resumenCurso(obtenerMisiones())).toEqual({ total: 6, entregadas: 5, notaMedia: 92 });
   });
 
   it('sin misiones no divide entre cero: la media es null', () => {

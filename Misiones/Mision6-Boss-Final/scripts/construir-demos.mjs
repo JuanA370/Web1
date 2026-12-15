@@ -44,9 +44,11 @@ for (const mision of MISIONES) {
     continue;
   }
 
-  // En Vercel la carpeta llega sin node_modules; en local se reutiliza si ya está
+  // En Vercel la carpeta llega sin node_modules; en local se reutiliza si ya está.
+  // --include=dev porque Vercel pone NODE_ENV=production y entonces npm ci se salta las
+  // devDependencies, que es justo donde están Vite y sus plugins
   if (!existsSync(path.join(origen, 'node_modules'))) {
-    ejecutar('npm ci --no-audit --no-fund', origen);
+    ejecutar('npm ci --include=dev --no-audit --no-fund', origen);
   }
 
   // --base hace que las rutas del HTML (/src/main.jsx, /favicon.png…) apunten a /demos/mN/

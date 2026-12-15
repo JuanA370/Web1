@@ -28,10 +28,10 @@ beforeEach(() => {
 });
 
 describe('GET /api/misiones', () => {
-  it('sin filtros responde 200 con las 7 misiones', async () => {
+  it('sin filtros responde 200 con las 6 misiones', async () => {
     const respuesta = await getMisiones(new Request(BASE));
     expect(respuesta.status).toBe(200);
-    expect(await respuesta.json()).toHaveLength(7);
+    expect(await respuesta.json()).toHaveLength(6);
   });
 
   it('lee q y unidad de la URL', async () => {

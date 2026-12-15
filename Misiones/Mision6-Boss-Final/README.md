@@ -5,9 +5,11 @@ Misión M6 · Boss Final: Next.js — Web Development I.
 ![tests-m6](https://github.com/JuanA370/Web1/actions/workflows/tests-m6.yml/badge.svg)
 
 ## Cómo probarlo
-Ejecuta npm install y después npm run dev, y abre http://localhost:3000.
+En producción (Vercel): https://boss-final-hazel.vercel.app
 
-Es un diario de las siete misiones de la asignatura: qué pedía cada una,
+En local: ejecuta npm install y después npm run dev, y abre http://localhost:3000.
+
+Es un diario de las seis misiones de la asignatura: qué pedía cada una,
 qué hice, fechas, estado y nota en la Arena, con un buscador y apuntes
 por misión. Está hecho con Next.js 16 (App Router), React 19,
 TypeScript y Tailwind CSS v4. Los datos de las misiones son reales: las
@@ -184,7 +186,7 @@ Fuera del material de la U6/U7, y por qué:
 - La opción shouldAdvanceTime del reloj falso en el test de regresión.
 - La configuración de Vitest para Next, sacada de su guía oficial.
 
-Después de la entrega (15/12), con Claude Code:
+El 15/12, después de terminar el plan y antes de entregar, con Claude Code:
 - Vercel no desplegaba: las funciones del servidor no pueden tener
   espacios en el nombre y la carpeta se llamaba «Mision6-Boss Final».
   Se renombró a Mision6-Boss-Final.
@@ -192,7 +194,9 @@ Después de la entrega (15/12), con Claude Code:
   hacer que se despliegue las apps en el servidor", y entre las opciones
   que me dio elegí "Todo dentro de la M6"). Escribió el script de las
   demos, el API /api/dominios para la M4, el enlace «Ver la web» y sus
-  tests (16 nuevos). Lo declaro aquí porque es posterior a la entrega.
+  tests (16 nuevos).
+- La M7 aparecía en el diario como una misión aparte. Ya no existe: la
+  U7 son los puntos extra de esta M6, así que la quité de los datos.
 
 ## Autopsia
 Las dos decisiones las propuso la IA en el plan y yo las acepté.

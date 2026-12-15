@@ -21,7 +21,7 @@ export type Mision = {
 // ---------- Constantes ----------
 const URL_MISIONES = 'https://github.com/JuanA370/Web1/tree/master/Misiones/';
 
-// Las siete misiones del curso; nota = mejor nota en la Arena (null si aún no la hay)
+// Las seis misiones del curso (la U7, testing, va dentro de la M6 como puntos extra); nota = mejor nota en la Arena (null si aún no la hay)
 const MISIONES: Mision[] = [
   {
     slug: 'm1-el-despertar-del-dom',
@@ -109,30 +109,14 @@ const MISIONES: Mision[] = [
     nombre: 'Boss Final: Next.js',
     unidad: 'U6',
     lema: 'Servidor y cliente, unidos por fin.',
-    reto: 'Una app Next.js 16 con App Router, Server Components, una ruta dinámica y un Route Handler propio.',
-    proyecto: 'Este diario: las misiones del curso con su detalle, un buscador y apuntes por misión.',
-    tecnologias: ['Next.js', 'TypeScript', 'Tailwind CSS'],
-    entrega: '2026-12-13',
+    reto: 'Una app Next.js 16 con App Router, Server Components, una ruta dinámica y un Route Handler propio. Puntos extra (U7): tests con Vitest.',
+    proyecto: 'Este diario: las misiones del curso con su detalle, un buscador, apuntes por misión y tests con Vitest y Testing Library.',
+    tecnologias: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vitest'],
+    entrega: '2026-12-15',
     defensa: '2026-12-16',
     estado: 'en curso',
     nota: null,
     carpeta: 'Mision6-Boss-Final',
-    demo: null,
-  },
-  {
-    slug: 'm7-new-game-plus',
-    numero: 7,
-    nombre: 'New Game+',
-    unidad: 'U7',
-    lema: 'Si no está probado, está roto.',
-    reto: 'Tests del Boss Final.',
-    proyecto: '',
-    tecnologias: [],
-    entrega: '2026-12-13',
-    defensa: '2026-12-16',
-    estado: 'pendiente',
-    nota: null,
-    carpeta: null,
     demo: null,
   },
 ];

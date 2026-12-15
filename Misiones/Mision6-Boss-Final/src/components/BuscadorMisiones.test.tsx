@@ -24,8 +24,8 @@ describe('BuscadorMisiones', () => {
 
     render(<BuscadorMisiones inicial={TODAS} />);
 
-    expect(screen.getAllByRole('article')).toHaveLength(7);
-    expect(screen.getByRole('status')).toHaveTextContent('7 de 7 misiones');
+    expect(screen.getAllByRole('article')).toHaveLength(6);
+    expect(screen.getByRole('status')).toHaveTextContent('6 de 6 misiones');
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(fetchFalso).not.toHaveBeenCalled();
   });
@@ -40,7 +40,7 @@ describe('BuscadorMisiones', () => {
     await usuario.selectOptions(screen.getByLabelText('Unidad'), 'U4');
     await usuario.click(screen.getByRole('button', { name: 'Buscar' }));
 
-    expect(await screen.findByText('1 de 7 misiones')).toBeInTheDocument();
+    expect(await screen.findByText('1 de 6 misiones')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Full Contact Forms' })).toBeInTheDocument();
     expect(screen.getAllByRole('article')).toHaveLength(1);
     expect(fetchFalso).toHaveBeenCalledWith('/api/misiones?q=react&unidad=U4');
@@ -54,7 +54,7 @@ describe('BuscadorMisiones', () => {
 
     await usuario.type(screen.getByLabelText('Buscar'), 'zod{Enter}');
 
-    expect(await screen.findByText('1 de 7 misiones')).toBeInTheDocument();
+    expect(await screen.findByText('1 de 6 misiones')).toBeInTheDocument();
     expect(fetchFalso).toHaveBeenCalledTimes(1);
   });
 
@@ -77,6 +77,6 @@ describe('BuscadorMisiones', () => {
     await usuario.type(screen.getByLabelText('Buscar'), 'react{Enter}');
 
     expect(await screen.findByRole('alert')).toHaveTextContent('No se pudo hacer la búsqueda');
-    expect(screen.getAllByRole('article')).toHaveLength(7);
+    expect(screen.getAllByRole('article')).toHaveLength(6);
   });
 });

@@ -12,7 +12,7 @@ export default function Portada() {
       </p>
       <h1 className="mt-3 font-titulo text-4xl font-bold md:text-6xl">Diario de misiones</h1>
       <p className="mt-4 max-w-2xl text-lg text-tinta-suave dark:text-hueso-suave">
-        Las siete misiones del curso, de manipular el DOM a mano a una aplicación con Next.js: qué pedía cada
+        Las seis misiones del curso, de manipular el DOM a mano a una aplicación con Next.js: qué pedía cada
         una, qué construí y con qué tecnologías.
       </p>
 
