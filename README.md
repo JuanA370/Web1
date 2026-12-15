@@ -36,7 +36,7 @@ Web1/
 │   │   ├── package.json
 │   │   ├── public/ (favicon.png)
 │   │   └── src/ (main.jsx, App.jsx, index.css con @theme, data/, assets/, components/)
-│   └── Mision6-Boss Final/                ← M6 · Boss Final (proyecto Next.js 16 + TypeScript + Tailwind CSS v4 + Vitest)
+│   └── Mision6-Boss-Final/                ← M6 · Boss Final (proyecto Next.js 16 + TypeScript + Tailwind CSS v4 + Vitest)
 │       ├── README.md                  ← README de la M6
 │       ├── package.json
 │       ├── next.config.ts
@@ -68,7 +68,7 @@ Contiene las **misiones** que se entregan y se puntúan.
 | `Mision3-Reactor Core` | M3 · Reactor Core | Buscador de personajes de Rick and Morty con React 19, hooks y favoritos | [README de la M3](Misiones/Mision3-Reactor%20Core/README.md) |
 | `Mision4-Full Contact Forms` | M4 · Full Contact Forms | Lista de bloqueo de dominios de publicidad y rastreo con React Hook Form, Zod y TanStack Query | [README de la M4](Misiones/Mision4-Full%20Contact%20Forms/README.md) |
 | `Mision5-Pixel Perfect` | M5 · Pixel Perfect | Landing page de Akkorde-on con Tailwind CSS v4: responsive, modo oscuro y sistema de diseño con @theme | [README de la M5](Misiones/Mision5-Pixel%20Perfect/README.md) |
-| `Mision6-Boss Final` | M6 · Boss Final: Next.js | Diario de las misiones del curso con Next.js 16 y App Router: Server Components, ruta dinámica, API propio y tests con Vitest | [README de la M6](Misiones/Mision6-Boss%20Final/README.md) |
+| `Mision6-Boss-Final` | M6 · Boss Final: Next.js | Diario de las misiones del curso con Next.js 16 y App Router: Server Components, ruta dinámica, API propio y tests con Vitest | [README de la M6](Misiones/Mision6-Boss-Final/README.md) |
 
 ## `Pruebas/` — prácticas de clase
 

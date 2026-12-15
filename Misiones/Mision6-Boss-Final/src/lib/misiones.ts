@@ -110,7 +110,7 @@ const MISIONES: Mision[] = [
     defensa: '2026-12-16',
     estado: 'en curso',
     nota: null,
-    carpeta: 'Mision6-Boss Final',
+    carpeta: 'Mision6-Boss-Final',
   },
   {
     slug: 'm7-new-game-plus',
