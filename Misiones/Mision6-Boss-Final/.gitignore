@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# demos de las misiones M1-M5 (las genera npm run demos)
+/public/demos

@@ -73,15 +73,31 @@ export default async function DetalleMision({ params }: Props) {
         </ul>
       )}
 
-      {enlace && (
-        <a
-          href={enlace}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-8 inline-block font-semibold text-acento underline dark:text-acento-claro"
-        >
-          Ver el código en GitHub
-        </a>
+      {(mision.demo || enlace) && (
+        // flex-wrap: en móvil, si no caben los dos enlaces en una línea, el segundo baja
+        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+          {mision.demo && (
+            // <a> normal y no <Link>: la demo es un archivo de public/, no una ruta de la app
+            <a
+              href={mision.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-2 font-semibold text-acento underline hover:no-underline dark:text-acento-claro"
+            >
+              Ver la web
+            </a>
+          )}
+          {enlace && (
+            <a
+              href={enlace}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-2 font-semibold text-acento underline hover:no-underline dark:text-acento-claro"
+            >
+              Ver el código en GitHub
+            </a>
+          )}
+        </div>
       )}
 
       <section aria-labelledby="titulo-apuntes" className="mt-12">

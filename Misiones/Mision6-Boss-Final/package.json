@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "demos": "node scripts/construir-demos.mjs",
+    "build": "npm run demos && next build",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest",

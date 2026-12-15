@@ -15,6 +15,7 @@ export type Mision = {
   estado: EstadoMision;
   nota: number | null;
   carpeta: string | null;
+  demo: string | null; // ruta de la web compilada en public/demos (null si no tiene)
 };
 
 // ---------- Constantes ----------
@@ -36,6 +37,7 @@ const MISIONES: Mision[] = [
     estado: 'entregada',
     nota: 91,
     carpeta: 'Mision1-El despertar del DOM',
+    demo: '/demos/m1/index.html',
   },
   {
     slug: 'm2-async-odyssey',
@@ -51,6 +53,7 @@ const MISIONES: Mision[] = [
     estado: 'entregada',
     nota: 89,
     carpeta: 'Mision2-Async Odyssey',
+    demo: '/demos/m2/index.html',
   },
   {
     slug: 'm3-reactor-core',
@@ -66,6 +69,7 @@ const MISIONES: Mision[] = [
     estado: 'entregada',
     nota: 92,
     carpeta: 'Mision3-Reactor Core',
+    demo: '/demos/m3/index.html',
   },
   {
     slug: 'm4-full-contact-forms',
@@ -81,6 +85,7 @@ const MISIONES: Mision[] = [
     estado: 'entregada',
     nota: 94,
     carpeta: 'Mision4-Full Contact Forms',
+    demo: '/demos/m4/index.html',
   },
   {
     slug: 'm5-pixel-perfect',
@@ -96,6 +101,7 @@ const MISIONES: Mision[] = [
     estado: 'entregada',
     nota: null,
     carpeta: 'Mision5-Pixel Perfect',
+    demo: '/demos/m5/index.html',
   },
   {
     slug: 'm6-boss-final',
@@ -111,6 +117,7 @@ const MISIONES: Mision[] = [
     estado: 'en curso',
     nota: null,
     carpeta: 'Mision6-Boss-Final',
+    demo: null,
   },
   {
     slug: 'm7-new-game-plus',
@@ -126,6 +133,7 @@ const MISIONES: Mision[] = [
     estado: 'pendiente',
     nota: null,
     carpeta: null,
+    demo: null,
   },
 ];
 

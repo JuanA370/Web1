@@ -126,6 +126,15 @@ describe('formatearFecha', () => {
   });
 });
 
+describe('demo', () => {
+  it('las misiones M1 a M5 tienen su web en /demos/mN/', () => {
+    const conDemo = obtenerMisiones().filter((mision) => mision.demo !== null);
+    expect(conDemo.map((mision) => mision.demo)).toEqual(
+      [1, 2, 3, 4, 5].map((numero) => `/demos/m${numero}/index.html`),
+    );
+  });
+});
+
 describe('urlRepo', () => {
   it('codifica los espacios de la carpeta', () => {
     expect(urlRepo(obtenerMisiones()[0])).toBe(

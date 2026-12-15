@@ -58,8 +58,34 @@ Los apuntes se guardan en un array en memoria del servidor (en
 globalThis, como en la U6), así que se pierden al reiniciar el
 servidor. No hay base de datos.
 
+## Webs de las misiones M1 a M5
+El detalle de las misiones M1 a M5 tiene un enlace «Ver la web» que abre
+esa misión funcionando, servida por esta misma app desde public/demos.
+npm run build ejecuta antes npm run demos
+(scripts/construir-demos.mjs), que:
+- copia la M1 tal cual (es HTML, CSS y JS sin compilar);
+- compila la M2, la M3, la M4 y la M5 con vite build
+  --base=/demos/mN/, para que sus rutas (/src/main.jsx, /favicon.png…)
+  funcionen dentro de /demos/mN/;
+- no cambia nada en las carpetas de las misiones: solo lee de ellas.
+  public/demos no se sube a git, se genera en cada build.
+
+La M4 usaba json-server (npm run api) como API. Aquí se compila con
+VITE_API_URL=/api y la M6 tiene /api/dominios (GET con filtros
+?campo=valor, POST) y /api/dominios/[id] (DELETE), que responden como
+json-server y empiezan con los datos de su db.json, también el registro
+roto a propósito. Igual que los apuntes, se guardan en memoria: se
+pierden al reiniciar el servidor.
+
+En local, npm run dev no genera las demos: hay que ejecutar antes
+npm run demos una vez.
+
+Qué probar: en /misiones/m4-full-contact-forms, «Ver la web», añadir y
+quitar un dominio. curl -i localhost:3000/api/dominios?categoria=malware
+da 200 y curl -i -X DELETE localhost:3000/api/dominios/999 da 404.
+
 ## Tests (puntos extra U7)
-npm run test:run ejecuta los 71 tests con Vitest una vez y
+npm run test:run ejecuta los 87 tests con Vitest una vez y
 npm run coverage los ejecuta con cobertura. En GitHub se ejecutan solos
 en cada push (.github/workflows/tests-m6.yml, el badge de arriba).
 
@@ -85,7 +111,7 @@ Para comprobar que los tests no son huecos, rompí a propósito varias
 piezas y miré que fallaran. Por ejemplo, quitar el toLowerCase del
 buscador hace fallar 4 tests y quitar el finally del hook hace fallar 2.
 
-Cobertura: 82 % de líneas. Están al 100 % src/lib, el hook, los Route
+Cobertura: 86 % de líneas. Están al 100 % src/lib, el hook, los Route
 Handlers, error.tsx y los componentes con lógica. Lo que queda sin
 cubrir son las páginas y los layouts, que son Server Components (la
 mayoría async, y la guía de Next dice que Vitest todavía no los
@@ -157,6 +183,16 @@ Fuera del material de la U6/U7, y por qué:
   solo funciona dentro de una app de Next.
 - La opción shouldAdvanceTime del reloj falso en el test de regresión.
 - La configuración de Vitest para Next, sacada de su guía oficial.
+
+Después de la entrega (15/12), con Claude Code:
+- Vercel no desplegaba: las funciones del servidor no pueden tener
+  espacios en el nombre y la carpeta se llamaba «Mision6-Boss Final».
+  Se renombró a Mision6-Boss-Final.
+- Le pedí servir las webs de las misiones M1 a M5 desde la M6 ("podemos
+  hacer que se despliegue las apps en el servidor", y entre las opciones
+  que me dio elegí "Todo dentro de la M6"). Escribió el script de las
+  demos, el API /api/dominios para la M4, el enlace «Ver la web» y sus
+  tests (16 nuevos). Lo declaro aquí porque es posterior a la entrega.
 
 ## Autopsia
 Las dos decisiones las propuso la IA en el plan y yo las acepté.
