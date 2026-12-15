@@ -18,6 +18,12 @@ function almacen(): Almacen {
   return (almacenGlobal.__apuntes ??= { apuntes: [], siguienteId: 1 });
 }
 
+// Los apuntes viven en la memoria de un solo servidor. En Vercel hay varias instancias que se apagan
+// solas, así que un apunte podía no salir al recargar: allí se ocultan. Vercel define VERCEL=1 (U6 §12)
+export function apuntesDisponibles(): boolean {
+  return process.env.VERCEL !== '1';
+}
+
 // Apuntes de una misión, en el orden en que se crearon
 export function obtenerApuntes(slug: string): Apunte[] {
   return almacen().apuntes.filter((apunte) => apunte.misionSlug === slug);

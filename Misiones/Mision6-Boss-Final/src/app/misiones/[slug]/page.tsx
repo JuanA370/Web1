@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import FormularioApunte from '@/components/FormularioApunte';
 import ListaApuntes from '@/components/ListaApuntes';
-import { obtenerApuntes } from '@/lib/apuntes';
+import { apuntesDisponibles, obtenerApuntes } from '@/lib/apuntes';
+import { obtenerUltimoCommit } from '@/lib/github';
 import { formatearFecha, obtenerMision, urlRepo } from '@/lib/misiones';
 
 type Props = {
@@ -28,6 +29,8 @@ export default async function DetalleMision({ params }: Props) {
 
   const enlace = urlRepo(mision);
   const apuntes = obtenerApuntes(mision.slug);
+  // fetch en el servidor a GitHub (null si falla); sin carpeta no hay nada que pedir
+  const commit = mision.carpeta ? await obtenerUltimoCommit(mision.carpeta) : null;
 
   return (
     <main>
@@ -58,6 +61,25 @@ export default async function DetalleMision({ params }: Props) {
             {mision.estado} · {mision.nota === null ? 'sin nota' : `${mision.nota} / 100`}
           </dd>
         </div>
+        {mision.carpeta && (
+          <div className="sm:col-span-2">
+            <dt className="font-semibold">Último commit en GitHub</dt>
+            <dd className="mt-1 break-words">
+              {commit ? (
+                <a
+                  href={commit.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:no-underline"
+                >
+                  {formatearFecha(commit.fecha)} · {commit.mensaje}
+                </a>
+              ) : (
+                'No se pudo consultar GitHub ahora mismo.'
+              )}
+            </dd>
+          </div>
+        )}
       </dl>
 
       {mision.tecnologias.length > 0 && (
@@ -100,13 +122,16 @@ export default async function DetalleMision({ params }: Props) {
         </div>
       )}
 
-      <section aria-labelledby="titulo-apuntes" className="mt-12">
-        <h2 id="titulo-apuntes" className="font-titulo text-2xl font-bold">
-          Apuntes
-        </h2>
-        <ListaApuntes apuntes={apuntes} />
-        <FormularioApunte slug={mision.slug} />
-      </section>
+      {/* En producción (Vercel) no se pintan: los apuntes no se guardarían de forma fiable */}
+      {apuntesDisponibles() && (
+        <section aria-labelledby="titulo-apuntes" className="mt-12">
+          <h2 id="titulo-apuntes" className="font-titulo text-2xl font-bold">
+            Apuntes
+          </h2>
+          <ListaApuntes apuntes={apuntes} />
+          <FormularioApunte slug={mision.slug} />
+        </section>
+      )}
     </main>
   );
 }

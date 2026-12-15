@@ -24,7 +24,9 @@ Rutas:
   loading.tsx dentro del grupo de rutas (listado).
 - /misiones/[slug] es el detalle de una misión. Lee params con await,
   llama a notFound() si el slug no existe y tiene título propio con
-  generateMetadata. Debajo están los apuntes y el formulario para
+  generateMetadata. Además pide en el servidor, con fetch, el último
+  commit de la carpeta de la misión a la API de GitHub (ver «Data
+  fetching» abajo). Debajo están los apuntes y el formulario para
   añadir uno.
 - /api/misiones (GET, con ?q= y ?unidad=), /api/misiones/[slug] (GET)
   y /api/misiones/[slug]/apuntes (GET y POST) son el API propio.
@@ -34,7 +36,7 @@ Qué probar:
   (míralo en la pestaña Red de las DevTools).
 - En /misiones, busca «react» o elige una unidad: el buscador pide los
   datos a GET /api/misiones (se ve en la pestaña Red).
-- En el detalle de una misión, guarda un apunte vacío (sale el error y
+- En local, en el detalle de una misión, guarda un apunte vacío (sale el error y
   el campo queda marcado como no válido) y luego uno con texto: aparece
   en la lista sin recargar la página y el aviso «Apunte guardado» se va
   a los 3 segundos.
@@ -59,7 +61,11 @@ y se los pasan a esos componentes como props.
 
 Los apuntes se guardan en un array en memoria del servidor (en
 globalThis, como en la U6), así que se pierden al reiniciar el
-servidor. No hay base de datos.
+servidor. No hay base de datos. Por eso en producción (Vercel) la
+sección de apuntes no se muestra: allí hay varias instancias del
+servidor que se apagan solas y un apunte podía no salir al recargar.
+apuntesDisponibles() en src/lib/apuntes.ts lo decide con la variable
+VERCEL, que Vercel define. En local (npm run dev) funcionan.
 
 ## Webs de las misiones M1 a M5
 El detalle de las misiones M1 a M5 tiene un enlace «Ver la web» que abre
@@ -87,8 +93,25 @@ Qué probar: en /misiones/m4-full-contact-forms, «Ver la web», añadir y
 quitar un dominio. curl -i localhost:3000/api/dominios?categoria=malware
 da 200 y curl -i -X DELETE localhost:3000/api/dominios/999 da 404.
 
+## Data fetching
+- Los datos de las misiones están en src/lib y las páginas los leen
+  directamente en el servidor (ver la Autopsia: no hacen fetch a mi
+  propio API).
+- El detalle de cada misión hace un fetch real en el servidor:
+  obtenerUltimoCommit (src/lib/github.ts) pide a la API de GitHub el
+  último commit de la carpeta de la misión, con
+  next: { revalidate: 3600 }. Es ISR (U6 §8): la respuesta se guarda
+  una hora y GitHub recibe como mucho una petición por hora y misión.
+- Si GitHub falla (sin red, un 403 por el límite de 60 peticiones por
+  hora sin token, o un formato raro), la función devuelve null y la
+  página pone «No se pudo consultar GitHub ahora mismo.». No lanzo el
+  error a error.tsx a propósito: es un dato secundario y no tiene
+  sentido tumbar el detalle entero porque GitHub no conteste.
+- Los errores de verdad de la ruta van a misiones/error.tsx (con
+  retry) y una misión que no existe, a notFound() con un 404 real.
+
 ## Tests (puntos extra U7)
-npm run test:run ejecuta los 87 tests con Vitest una vez y
+npm run test:run ejecuta los 94 tests con Vitest una vez y
 npm run coverage los ejecuta con cobertura. En GitHub se ejecutan solos
 en cada push (.github/workflows/tests-m6.yml, el badge de arriba).
 
@@ -196,6 +219,12 @@ El 15/12, después de terminar el plan y antes de entregar, con Claude Code:
   que me dio elegí "Todo dentro de la M6"). Escribió el script de las
   demos, el API /api/dominios para la M4, el enlace «Ver la web» y sus
   tests (16 nuevos).
+- Le pedí quitar los apuntes en producción ("quita los apuntes en
+  produccion"): se ocultan en Vercel con apuntesDisponibles() y sus
+  2 tests con vi.stubEnv.
+- Al revisar el data fetching vio que no había ningún fetch en el
+  servidor (los datos están en src/lib) y propuso el del último commit
+  de GitHub, con revalidate y sus 5 tests. Le dije "Añádelo y sube".
 - La M7 aparecía en el diario como una misión aparte. Ya no existe: la
   U7 son los puntos extra de esta M6, así que la quité de los datos.
 

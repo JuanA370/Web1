@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-import { crearApunte, obtenerApuntes, reiniciarApuntes } from './apuntes';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { apuntesDisponibles, crearApunte, obtenerApuntes, reiniciarApuntes } from './apuntes';
 
 // Cada test empieza con el almacén vacío: si no, los apuntes de un test se colarían en el siguiente
 beforeEach(() => {
@@ -38,5 +38,21 @@ describe('almacén de apuntes', () => {
     reiniciarApuntes();
     expect(obtenerApuntes('m3-reactor-core')).toEqual([]);
     expect(crearApunte('m3-reactor-core', 'nuevo').id).toBe(1);
+  });
+});
+
+describe('apuntesDisponibles', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs(); // devuelve process.env como estaba para el resto de tests
+  });
+
+  it('en local (sin VERCEL) los apuntes se ven', () => {
+    vi.stubEnv('VERCEL', '');
+    expect(apuntesDisponibles()).toBe(true);
+  });
+
+  it('en Vercel (VERCEL=1) se ocultan', () => {
+    vi.stubEnv('VERCEL', '1');
+    expect(apuntesDisponibles()).toBe(false);
   });
 });
