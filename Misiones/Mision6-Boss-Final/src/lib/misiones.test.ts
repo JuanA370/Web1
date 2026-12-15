@@ -92,8 +92,8 @@ describe('filtrarMisiones', () => {
 });
 
 describe('resumenCurso', () => {
-  it('con los datos reales: 6 misiones, 5 entregadas y media 92 (91,5 redondeado)', () => {
-    expect(resumenCurso(obtenerMisiones())).toEqual({ total: 6, entregadas: 5, notaMedia: 92 });
+  it('con los datos reales: 6 misiones, 5 entregadas y media 81 (81,2 redondeado)', () => {
+    expect(resumenCurso(obtenerMisiones())).toEqual({ total: 6, entregadas: 5, notaMedia: 81 });
   });
 
   it('sin misiones no divide entre cero: la media es null', () => {

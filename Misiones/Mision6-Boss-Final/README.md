@@ -13,8 +13,9 @@ Es un diario de las seis misiones de la asignatura: qué pedía cada una,
 qué hice, fechas, estado y nota en la Arena, con un buscador y apuntes
 por misión. Está hecho con Next.js 16 (App Router), React 19,
 TypeScript y Tailwind CSS v4. Los datos de las misiones son reales: las
-notas son mis mejores intentos en la Arena y lo que aún no tiene nota
-sale como «sin nota».
+notas son las de la Arena, ya ajustadas por la defensa escrita (la M2
+se quedó en 36 por la defensa), y lo que aún no tiene nota sale como
+«sin nota».
 
 Rutas:
 - / es la portada (Server Component) con el resumen del curso.

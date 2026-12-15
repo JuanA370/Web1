@@ -21,7 +21,7 @@ export type Mision = {
 // ---------- Constantes ----------
 const URL_MISIONES = 'https://github.com/JuanA370/Web1/tree/master/Misiones/';
 
-// Las seis misiones del curso (la U7, testing, va dentro de la M6 como puntos extra); nota = mejor nota en la Arena (null si aún no la hay)
+// Las seis misiones del curso (la U7, testing, va dentro de la M6 como puntos extra); nota = la de la Arena, ya ajustada por la defensa (null si aún no la hay)
 const MISIONES: Mision[] = [
   {
     slug: 'm1-el-despertar-del-dom',
@@ -51,7 +51,7 @@ const MISIONES: Mision[] = [
     entrega: '2026-10-18',
     defensa: '2026-10-21',
     estado: 'entregada',
-    nota: 89,
+    nota: 36,
     carpeta: 'Mision2-Async Odyssey',
     demo: '/demos/m2/index.html',
   },
@@ -99,7 +99,7 @@ const MISIONES: Mision[] = [
     entrega: '2026-11-29',
     defensa: '2026-12-02',
     estado: 'entregada',
-    nota: null,
+    nota: 93,
     carpeta: 'Mision5-Pixel Perfect',
     demo: '/demos/m5/index.html',
   },
